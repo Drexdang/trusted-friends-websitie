@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Calculator | Trusted Friends Ventures Limited</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, #f0f4ff, #e0e7ff);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            background: linear-gradient(90deg, #0a2472, #1e3a8a);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+            color: #0a2472;
+        }
+
+        .logo-text h1 {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            color: rgba(255,255,255,0.8);
+            font-size: 11px;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: white;
+            color: #0a2472;
+            transform: translateY(-2px);
+        }
+
+        /* Calculator Styles */
+        .calculator {
+            background: white;
+            max-width: 620px;
+            width: 100%;
+            margin: 0 auto;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 28px 24px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            opacity: 0.9;
+            font-size: 15px;
+        }
+
+        .content {
+            padding: 32px 28px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+            font-size: 15px;
+        }
+
+        .amount-input-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .amount-display {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e40af;
+            text-align: center;
+            letter-spacing: -0.5px;
+            flex: 1;
+        }
+
+        .manual-input {
+            width: 180px;
+            padding: 12px 16px;
+            font-size: 20px;
+            font-weight: 600;
+            border: 2px solid #3b82f6;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #3b82f6;
+            cursor: pointer;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 9999px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            transition: width 0.3s ease;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 16px;
+            margin-top: 8px;
+            background: white;
+            cursor: pointer;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .tier-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .result {
+            background: #f8fafc;
+            border: 2px solid #e0e7ff;
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 28px;
+            line-height: 1.9;
+            font-size: 15.5px;
+        }
+
+        .result strong {
+            color: #1e40af;
+        }
+
+        .total-repay {
+            font-size: 24px;
+            font-weight: 700;
+            color: #15803d;
+            margin: 16px 0;
+        }
+
+        .penalty-box {
+            background: #fff7ed;
+            border: 2px solid #fed7aa;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 20px 0;
+            color: #c2410c;
+            font-size: 14.5px;
+        }
+
+        button {
+            background: linear-gradient(90deg, #1e40af, #3b82f6);
+            color: white;
+            border: none;
+            font-weight: 600;
+            font-size: 18px;
+            padding: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 24px;
+            width: 100%;
+            transition: transform 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .disclaimer {
+            font-size: 12.5px;
+            color: #6b7280;
+            text-align: center;
+            margin-top: 24px;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            background: #fefce8;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .amount-input-container {
+                flex-direction: column;
+            }
+            .manual-input {
+                width: 100%;
+            }
+            .content {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav-bar">
+    <div class="nav-container">
+        <a href="index.html" style="text-decoration: none;">
+            <div class="logo">
+                <div class="logo-icon">TFV</div>
+                <div class="logo-text">
+                    <h1>Trusted Friends</h1>
+                    <p>Ventures Limited</p>
+                </div>
+            </div>
+        </a>
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+    </div>
+</div>
+
+<div class="calculator">
+    <div class="header">
+        <h1>💰 Instant Loan Calculator</h1>
+        <p>Get clear terms in seconds • Bigger loans = Lower rates</p>
+    </div>
+
+    <div class="content">
+        <label>Loan Amount (₦10,000 – ₦500,000)</label>
+        
+        <div class="amount-input-container">
+            <input type="text" id="amountInput" class="manual-input" value="50000" oninput="handleManualInput()">
+            <div class="amount-display" id="amountDisplay">₦50,000</div>
+        </div>
+        
+        <div class="slider-container">
+            <input type="range" id="amount" min="10000" max="500000" step="1000" value="50000" oninput="updateFromSlider()">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 8.33%;"></div>
+            </div>
+        </div>
+
+        <label>Loan Tenor</label>
+        <select id="tenor" onchange="updateAll()">
+            <option value="1">1 Month</option>
+            <option value="2" selected>2 Months</option>
+            <option value="3">3 Months</option>
+            <option value="4">4 Months</option>
+            <option value="5">5 Months</option>
+            <option value="6">6 Months</option>
+        </select>
+
+        <div id="tierDisplay" class="tier-badge" style="background:#dbeafe; color:#1e40af;"></div>
+
+        <div id="result" class="result" style="display:none;"></div>
+
+        <button onclick="updateAll()">📋 Show Full Breakdown</button>
+
+        <div class="disclaimer">
+            This calculator shows exactly what will be in your contract.<br>
+            Rates decrease as loan amount increases (transparent tiered pricing).<br>
+            All figures are estimates — final terms will be confirmed before disbursement.
+        </div>
+    </div>
+</div>
+
+<script>
+    function getRate(amount) {
+        if (amount <= 50000) return {rate: 10.0, tier: "₦10k – ₦50k", color: "#1e40af", bg: "#dbeafe"};
+        if (amount <= 150000) return {rate: 8.0, tier: "₦50k – ₦150k", color: "#1e40af", bg: "#dbeafe"};
+        if (amount <= 300000) return {rate: 6.5, tier: "₦150k – ₦300k", color: "#15803d", bg: "#d1fae5"};
+        return {rate: 5.0, tier: "₦300k – ₦500k", color: "#15803d", bg: "#d1fae5"};
+    }
+
+    function formatCurrency(num) {
+        return "₦" + Math.round(num).toLocaleString('en-NG');
+    }
+
+    function clampAmount(amount) {
+        return Math.max(10000, Math.min(500000, Math.round(amount)));
+    }
+
+    function updateDisplay(amount) {
+        const clamped = clampAmount(amount);
+        document.getElementById('amount').value = clamped;
+        document.getElementById('amountInput').value = clamped;
+        document.getElementById('amountDisplay').textContent = formatCurrency(clamped);
+
+        const progressPercent = ((clamped - 10000) / (500000 - 10000)) * 100;
+        document.getElementById('progressFill').style.width = `${progressPercent}%`;
+    }
+
+    function updateFromSlider() {
+        const amount = parseFloat(document.getElementById('amount').value);
+        updateDisplay(amount);
+        updateAll();
+    }
+
+    function handleManualInput() {
+        let value = document.getElementById('amountInput').value.replace(/[^0-9]/g, '');
+        let amount = parseFloat(value) || 10000;
+        updateDisplay(amount);
+        updateAll();
+    }
+
+    function calculateAPR(monthlyRate, tenor) {
+        return Math.round(monthlyRate * 12 * (1 + (tenor - 1) * 0.08));
+    }
+
+    function updateAll() {
+        let amount = parseFloat(document.getElementById('amount').value);
+        amount = clampAmount(amount);
+
+        const tenor = parseInt(document.getElementById('tenor').value);
+        const {rate, tier, color, bg} = getRate(amount);
+
+        // Update tier badge
+        const tierEl = document.getElementById('tierDisplay');
+        tierEl.textContent = `✅ ${tier} → ${rate}% monthly flat`;
+        tierEl.style.backgroundColor = bg;
+        tierEl.style.color = color;
+
+        // Calculations
+        const interest = amount * (rate / 100) * tenor;
+        const totalRepay = amount + interest;
+        const monthlyPayment = totalRepay / tenor;
+        const apr = calculateAPR(rate, tenor);
+
+        // 10% Penalty on the Principal Amount
+        const penalty = Math.round(amount * 0.10);
+
+        // Show result
+        const resultEl = document.getElementById('result');
+        resultEl.style.display = 'block';
+        resultEl.innerHTML = `
+            <strong>Loan Summary</strong><br>
+            Principal: <strong>${formatCurrency(amount)}</strong><br>
+            Tenor: <strong>${tenor} month${tenor > 1 ? 's' : ''}</strong><br>
+            Interest Rate: <strong>${rate}% per month (flat)</strong><br>
+            Total Interest: <strong>${formatCurrency(interest)}</strong><br>
+            <div class="total-repay">
+                Total to Repay: ${formatCurrency(totalRepay)}
+            </div>
+            Monthly Payment: <strong>${formatCurrency(monthlyPayment)}</strong><br>
+            <small style="color:#64748b;">Approximate Effective APR: <span class="highlight">${apr}%</span></small>
+
+            <div class="penalty-box">
+                <strong>⚠️ Late Payment Penalty</strong><br>
+                Failure to pay any installment on the due date will attract a <strong>10% penalty on the principal amount</strong>.<br><br>
+                <strong>Example:</strong> For this loan of <strong>${formatCurrency(amount)}</strong>, 
+                a late payment will attract a penalty of <strong>${formatCurrency(penalty)}</strong>.
+            </div>
+
+            <em style="font-size:13px; color:#475569; display:block; margin-top:12px;">
+                Larger loans = lower rate. This exact breakdown (including penalty terms) will appear in your contract.
+            </em>
+        `;
+    }
+
+    // Initial load
+    window.onload = () => {
+        updateDisplay(50000);
+        updateAll();
+    };
+</script>
+</body>
+</html>

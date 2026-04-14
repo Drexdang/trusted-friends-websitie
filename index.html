@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trusted Friends Ventures Limited | Premium Financial Services</title>
+    
+    <!-- Meta Tags for SEO -->
+    <meta name="description" content="Trusted Friends Ventures Limited - Your trusted partner for loans, financial services, and investment opportunities in Nigeria. RC: 9384125">
+    <meta name="keywords" content="loans, financial services, investment, Nigeria, microfinance, business loans">
+    <meta name="author" content="Trusted Friends Ventures Limited">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="Trusted Friends Ventures Limited">
+    <meta property="og:description" content="Premium Financial Services & Loan Management">
+    <meta property="og:image" content="images/og-image.jpg">
+    <meta property="og:url" content="https://trustedfriendsventures.com">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    
+    <!-- Google Fonts - Poppins & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS (Animate On Scroll) Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN for utility classes) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Additional custom styles beyond Tailwind */
+        :root {
+            --primary: #0a2472;
+            --primary-light: #13c256;
+            --secondary: #00a3ff;
+            --accent: #fdb913;
+            --dark: #c7c1d6;
+            --light: #f8fafc;
+            --success: #10b981;
+            --gradient-primary: linear-gradient(135deg, #0a2472 0%, #1e3a8a 100%);
+            --gradient-accent: linear-gradient(135deg, #fdb913 0%, #fbbf24 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #334155;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Custom Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(0, 163, 255, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(0, 163, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 163, 255, 0); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #0a2472 0%, #00a3ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .glass-dark {
+            background: rgba(10, 36, 114, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Custom Button Styles */
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px rgba(10, 36, 114, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px rgba(10, 36, 114, 0.3);
+        }
+        
+        /* Card Styles */
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 40px -15px rgba(10, 36, 114, 0.3);
+        }
+        
+        .service-card:hover * {
+            color: white !important;
+        }
+        
+        .service-card:hover .service-icon {
+            background: rgba(255, 255, 255, 0.2) !important;
+        }
+        
+        /* Team Member Card */
+        .team-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 40px -15px rgba(10, 36, 114, 0.3);
+        }
+        
+        .team-image {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+        
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .team-card:hover .team-image img {
+            transform: scale(1.1);
+        }
+        
+        .team-social {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            transition: bottom 0.3s ease;
+        }
+        
+        .team-card:hover .team-social {
+            bottom: 0;
+        }
+        
+        .team-social a {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .team-social a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Stats Counter */
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        /* Testimonial Slider */
+        .testimonial-slider {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+        
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .testimonial-card {
+            flex: 0 0 100%;
+            padding: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .testimonial-card {
+                flex: 0 0 50%;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .testimonial-card {
+                flex: 0 0 33.333%;
+            }
+        }
+        
+        .testimonial-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .testimonial-content::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 6rem;
+            font-family: serif;
+            color: rgba(10, 36, 114, 0.1);
+            line-height: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(10, 36, 114, 0.1);
+        }
+        
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 99;
+            border: none;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--primary-light);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="w-12 h-12 bg-gradient-to-r from-[#0a2472] to-[#00a3ff] rounded-xl flex items-center justify-center">
+                        <span class="text-white font-bold text-2xl">TFV</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">Trusted Friends</h1>
+                        <p class="text-xs text-white/80">Ventures Limited</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-white hover:text-[#fdb913] transition-colors font-medium">Home</a>
+                    <a href="#about" class="text-white hover:text-[#fdb913] transition-colors font-medium">About</a>
+                    <a href="#services" class="text-white hover:text-[#fdb913] transition-colors font-medium">Services</a>
+                    <a href="loan-calculator.html" class="text-white hover:text-[#fdb913] transition-colors font-medium">Loan Calculator</a>
+                    <a href="#team" class="text-white hover:text-[#fdb913] transition-colors font-medium">Team</a>
+                    <a href="#testimonials" class="text-white hover:text-[#fdb913] transition-colors font-medium">Testimonials</a>
+                    <a href="#contact" class="text-white hover:text-[#fdb913] transition-colors font-medium">Contact</a>
+                    <a href="https://drexdang.github.io/TRUSTED-FRIENDS-VENTURES-LIMITED/" class="btn-primary !py-3 !px-6">Client Portal</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="lg:hidden text-white text-2xl" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="lg:hidden hidden bg-white/10 backdrop-blur-lg" id="mobileMenu">
+            <div class="container mx-auto px-4 py-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="text-white hover:text-[#fdb913] transition-colors py-2">Home</a>
+                    <a href="#about" class="text-white hover:text-[#fdb913] transition-colors py-2">About</a>
+                    <a href="#services" class="text-white hover:text-[#fdb913] transition-colors py-2">Services</a>
+                    <a href="loan-calculator.html" class="text-white hover:text-[#fdb913] transition-colors font-medium">Loan Calculator</a>
+                    <a href="#team" class="text-white hover:text-[#fdb913] transition-colors py-2">Team</a>
+                    <a href="#testimonials" class="text-white hover:text-[#fdb913] transition-colors py-2">Testimonials</a>
+                    <a href="#contact" class="text-white hover:text-[#fdb913] transition-colors py-2">Contact</a>
+                    <a href="https://drexdang.github.io/TRUSTED-FRIENDS-VENTURES-LIMITED/" class="btn-primary !py-3 !px-6 text-center">Client Portal</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Video/Image -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0a2472] to-[#1e3a8a] opacity-90"></div>
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80')] bg-cover bg-center mix-blend-overlay"></div>
+        </div>
+
+        <!-- Animated Shapes -->
+        <div class="absolute inset-0 z-10 overflow-hidden">
+            <div class="absolute top-20 left-10 w-64 h-64 bg-white/5 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-[#fdb913]/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+            <div class="absolute top-1/2 left-1/4 w-48 h-48 bg-[#00a3ff]/10 rounded-full blur-3xl animate-pulse delay-500"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="container relative z-20 px-4 text-center text-white" data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Your Trusted Partner in<br>
+                <span class="gradient-text bg-gradient-to-r from-[#fdb913] to-[#00a3ff] bg-clip-text text-transparent">Financial Growth</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-12 max-w-3xl mx-auto text-white/90">
+                Empowering businesses and individuals with flexible loan solutions, 
+                expert financial guidance, and unwavering support since 2026.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="#services" class="btn-primary !bg-white !text-red hover:!bg-white/90">Explore Services</a>
+                <a href="#contact" class="btn-outline !border-white !text-white hover:!bg-white hover:!text-[#0a2472]">Get in Touch</a>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-20">
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl font-bold text-[#fdb913]">6+</div>
+                    <div class="text-lg text-white/80">Years Experience</div>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-4xl font-bold text-[#fdb913]">100+</div>
+                    <div class="text-lg text-white/80">Happy Clients</div>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="600">
+                    <div class="text-4xl font-bold text-[#fdb913]">₦5M+</div>
+                    <div class="text-lg text-white/80">Loans Disbursed</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+            <a href="#about" class="text-white text-2xl">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Column - Image -->
+                <div class="relative" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="About Us" class="w-full h-auto">
+                    </div>
+                    <!-- Floating Card -->
+                    <div class="absolute -bottom-10 -right-10 bg-white rounded-2xl shadow-2xl p-6 z-20 float">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 bg-[#0a2472] rounded-xl flex items-center justify-center">
+                                <i class="fas fa-hand-holding-heart text-3xl text-white"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-[#0a2472]">6+ Years</div>
+                                <div class="text-gray-600">of Excellence</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Content -->
+                <div class="space-y-6" data-aos="fade-left" data-aos-duration="1000">
+                    <span class="text-[#fdb913] font-semibold text-lg">About Us</span>
+                    <h2 class="text-4xl md:text-5xl font-bold text-[#0a2472] leading-tight">
+                        We're More Than<br>Just a Loan Company
+                    </h2>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        At Trusted Friends Ventures Limited, we believe in building lasting relationships 
+                        with our clients. Our approach combines personalized service with professional 
+                        expertise to deliver financial solutions that truly make a difference.
+                    </p>
+                    
+                    <!-- Features Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-[#0a2472]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check-circle text-2xl text-[#0a2472]"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Licensed & Regulated</h3>
+                                <p class="text-gray-600">RC: 9384125</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-[#0a2472]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-shield-alt text-2xl text-[#0a2472]"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">100% Secure</h3>
+                                <p class="text-gray-600">Your data is safe with us</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-[#0a2472]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-2xl text-[#0a2472]"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Quick Approval</h3>
+                                <p class="text-gray-600">24-hour response time</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-[#0a2472]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-users text-2xl text-[#0a2472]"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Personal Service</h3>
+                                <p class="text-gray-600">Dedicated account managers</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6">
+                        <a href="learn-more.html" class="btn-primary">Learn More About Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+<section id="services" class="py-24 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+            <span class="text-[#fdb913] font-semibold text-lg">Our Services</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-[#0a2472] mt-4 mb-6">
+                Comprehensive Financial<br>Solutions for You
+            </h2>
+            <p class="text-gray-600 text-lg">
+                We offer a wide range of financial services tailored to meet your unique needs.
+            </p>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+            <!-- 1. Business Loans -->
+            <div class="service-card group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                <div class="p-8">
+                    <div class="service-icon w-20 h-20 bg-[#0a2472]/10 rounded-2xl flex items-center justify-center mb-6 transition-all group-hover:bg-[#0a2472]">
+                        <i class="fas fa-hand-holding-usd text-4xl text-[#0a2472] group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-[#0a2472] group-hover:text-white">Business Loans</h3>
+                    <p class="text-gray-600 mb-6 group-hover:text-white/90 line-clamp-3">
+                        Flexible financing solutions for businesses of all sizes. Competitive rates and quick approvals.
+                    </p>
+                    <button onclick="toggleService(this)" class="read-more-btn text-[#0a2472] font-semibold inline-flex items-center hover:text-[#fdb913] transition-colors">
+                        Read More <i class="fas fa-arrow-down ml-2 transition-transform"></i>
+                    </button>
+                    <div class="service-details hidden mt-6 text-gray-600 text-[15px] leading-relaxed">
+                        <p class="mb-4">
+                            Our Business Loans are designed to fuel the growth of your enterprise. Whether you're a startup looking for seed capital, an established SME needing working capital, or a large corporation planning expansion, we provide customized loan packages.
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2 mb-6">
+                            <li>Loan amounts from ₦5 Million to ₦500 Million</li>
+                            <li>Competitive interest rates starting from 12% per annum</li>
+                            <li>Flexible repayment tenure up to 60 months</li>
+                            <li>Quick approval within 48-72 hours</li>
+                            <li>No collateral required for loans up to ₦25 Million</li>
+                            <li>Overdraft and revolving credit facilities available</li>
+                        </ul>
+                        <p>
+                            We also offer specialized products such as Equipment Financing, Invoice Discounting, and Import/Export Finance. Our dedicated relationship managers work closely with you to understand your business model and provide the most suitable financing solution.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Mortgage Loans -->
+            <div class="service-card group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                <div class="p-8">
+                    <div class="service-icon w-20 h-20 bg-[#0a2472]/10 rounded-2xl flex items-center justify-center mb-6 transition-all group-hover:bg-[#0a2472]">
+                        <i class="fas fa-home text-4xl text-[#0a2472] group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-[#0a2472] group-hover:text-white">Mortgage Loans</h3>
+                    <p class="text-gray-600 mb-6 group-hover:text-white/90 line-clamp-3">
+                        Make your dream home a reality with our affordable mortgage options.
+                    </p>
+                    <button onclick="toggleService(this)" class="read-more-btn text-[#0a2472] font-semibold inline-flex items-center hover:text-[#fdb913] transition-colors">
+                        Read More <i class="fas fa-arrow-down ml-2 transition-transform"></i>
+                    </button>
+                    <div class="service-details hidden mt-6 text-gray-600 text-[15px] leading-relaxed">
+                        <p class="mb-4">
+                            Turn your dream of owning a home into reality with our flexible and competitive mortgage solutions. We offer both purchase and refinance options with favorable terms.
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2 mb-6">
+                            <li>Up to 90% loan-to-value ratio</li>
+                            <li>Tenure up to 25 years</li>
+                            <li>Fixed and variable interest rate options</li>
+                            <li>Construction loans and land acquisition financing</li>
+                            <li>Fast-track processing for salaried and self-employed applicants</li>
+                            <li>Insurance and legal support included</li>
+                        </ul>
+                        <p>
+                            Our mortgage experts will guide you through every step — from pre-approval to final disbursement and beyond. Enjoy peace of mind with transparent fees and no hidden charges.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Education Loans -->
+            <div class="service-card group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                <div class="p-8">
+                    <div class="service-icon w-20 h-20 bg-[#0a2472]/10 rounded-2xl flex items-center justify-center mb-6 transition-all group-hover:bg-[#0a2472]">
+                        <i class="fas fa-graduation-cap text-4xl text-[#0a2472] group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-[#0a2472] group-hover:text-white">Education Loans</h3>
+                    <p class="text-gray-600 mb-6 group-hover:text-white/90 line-clamp-3">
+                        Invest in your future with our education financing solutions.
+                    </p>
+                    <button onclick="toggleService(this)" class="read-more-btn text-[#0a2472] font-semibold inline-flex items-center hover:text-[#fdb913] transition-colors">
+                        Read More <i class="fas fa-arrow-down ml-2 transition-transform"></i>
+                    </button>
+                    <div class="service-details hidden mt-6 text-gray-600 text-[15px] leading-relaxed">
+                        <p class="mb-4">
+                            Secure your future by investing in quality education. Our Education Loans cover tuition fees, accommodation, books, and living expenses for local and international studies.
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2 mb-6">
+                            <li>Loans for undergraduate, postgraduate, and professional courses</li>
+                            <li>Covers study in Nigeria and abroad</li>
+                            <li>Moratorium period during studies (interest-only or full moratorium)</li>
+                            <li>Repayment starts after course completion</li>
+                            <li>Attractive interest rates with flexible repayment plans</li>
+                            <li>Co-applicant options available</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Auto Loans -->
+            <div class="service-card group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+                <div class="p-8">
+                    <div class="service-icon w-20 h-20 bg-[#0a2472]/10 rounded-2xl flex items-center justify-center mb-6 transition-all group-hover:bg-[#0a2472]">
+                        <i class="fas fa-car text-4xl text-[#0a2472] group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-[#0a2472] group-hover:text-white">Auto Loans</h3>
+                    <p class="text-gray-600 mb-6 group-hover:text-white/90 line-clamp-3">
+                        Get behind the wheel with our competitive auto loan rates.
+                    </p>
+                    <button onclick="toggleService(this)" class="read-more-btn text-[#0a2472] font-semibold inline-flex items-center hover:text-[#fdb913] transition-colors">
+                        Read More <i class="fas fa-arrow-down ml-2 transition-transform"></i>
+                    </button>
+                    <div class="service-details hidden mt-6 text-gray-600 text-[15px] leading-relaxed">
+                        <p class="mb-4">
+                            Drive your dream car today with our fast and affordable Auto Loan solutions. We finance both new and fairly used vehicles from reputable dealers.
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2 mb-6">
+                            <li>Up to 80% financing for brand new cars</li>
+                            <li>Up to 70% for used vehicles</li>
+                            <li>Tenure from 12 to 48 months</li>
+                            <li>Competitive interest rates</li>
+                            <li>Quick approval and same-day disbursement possible</li>
+                            <li>Comprehensive insurance options included</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Investment Advisory -->
+            <div class="service-card group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="500">
+                <div class="p-8">
+                    <div class="service-icon w-20 h-20 bg-[#0a2472]/10 rounded-2xl flex items-center justify-center mb-6 transition-all group-hover:bg-[#0a2472]">
+                        <i class="fas fa-chart-line text-4xl text-[#0a2472] group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-[#0a2472] group-hover:text-white">Investment Advisory</h3>
+                    <p class="text-gray-600 mb-6 group-hover:text-white/90 line-clamp-3">
+                        Expert guidance to help you grow and protect your wealth.
+                    </p>
+                    <button onclick="toggleService(this)" class="read-more-btn text-[#0a2472] font-semibold inline-flex items-center hover:text-[#fdb913] transition-colors">
+                        Read More <i class="fas fa-arrow-down ml-2 transition-transform"></i>
+                    </button>
+                    <div class="service-details hidden mt-6 text-gray-600 text-[15px] leading-relaxed">
+                        <p class="mb-4">
+                            Our certified financial advisors provide personalized investment strategies tailored to your risk tolerance, financial goals, and time horizon.
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2 mb-6">
+                            <li>Portfolio Management &amp; Diversification</li>
+                            <li>Stocks, Bonds, Mutual Funds &amp; Treasury Bills</li>
+                            <li>Retirement Planning (Pension &amp; Annuity)</li>
+                            <li>Real Estate Investment Advisory</li>
+                            <li>Risk Assessment &amp; Wealth Preservation</li>
+                            <li>Regular portfolio reviews and rebalancing</li>
+                        </ul>
+                        <p>
+                            Whether you're a beginner investor or a high-net-worth individual, we help you make informed decisions to achieve financial independence.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Debt Consolidation -->
+            <div class="service-card group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="600">
+                <div class="p-8">
+                    <div class="service-icon w-20 h-20 bg-[#0a2472]/10 rounded-2xl flex items-center justify-center mb-6 transition-all group-hover:bg-[#0a2472]">
+                        <i class="fas fa-file-invoice text-4xl text-[#0a2472] group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-[#0a2472] group-hover:text-white">Debt Consolidation</h3>
+                    <p class="text-gray-600 mb-6 group-hover:text-white/90 line-clamp-3">
+                        Simplify your finances with our debt consolidation solutions.
+                    </p>
+                    <button onclick="toggleService(this)" class="read-more-btn text-[#0a2472] font-semibold inline-flex items-center hover:text-[#fdb913] transition-colors">
+                        Read More <i class="fas fa-arrow-down ml-2 transition-transform"></i>
+                    </button>
+                    <div class="service-details hidden mt-6 text-gray-600 text-[15px] leading-relaxed">
+                        <p class="mb-4">
+                            Struggling with multiple loans and high interest payments? Our Debt Consolidation program combines all your debts into one manageable loan with lower monthly payments and better terms.
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2 mb-6">
+                            <li>Combine credit cards, personal loans, and overdrafts</li>
+                            <li>Reduce your monthly repayment burden</li>
+                            <li>Lower overall interest rate</li>
+                            <li>Single monthly payment for easier tracking</li>
+                            <li>Extended repayment period up to 48 months</li>
+                            <li>Professional debt counseling included</li>
+                        </ul>
+                        <p>
+                            Regain control of your finances and enjoy peace of mind with our expert debt management solutions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Agricultural Loans -->
+            <div class="service-card group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="700">
+                <div class="p-8">
+                    <div class="service-icon w-20 h-20 bg-[#0a2472]/10 rounded-2xl flex items-center justify-center mb-6 transition-all group-hover:bg-[#0a2472]">
+                        <i class="fas fa-seedling text-4xl text-[#0a2472] group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-[#0a2472] group-hover:text-white">Agricultural Loans</h3>
+                    <p class="text-gray-600 mb-6 group-hover:text-white/90 line-clamp-3">
+                        Empowering farmers and agribusinesses with tailored financing for farming activities and value chain.
+                    </p>
+                    <button onclick="toggleService(this)" class="read-more-btn text-[#0a2472] font-semibold inline-flex items-center hover:text-[#fdb913] transition-colors">
+                        Read More <i class="fas fa-arrow-down ml-2 transition-transform"></i>
+                    </button>
+                    <div class="service-details hidden mt-6 text-gray-600 text-[15px] leading-relaxed">
+                        <p class="mb-4">
+                            Our Agricultural Loans support farmers, agro-processors, and agribusiness owners throughout the entire agricultural value chain. From land preparation to harvesting, storage, and marketing.
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2 mb-6">
+                            <li>Loan amounts from ₦100 Thousand to ₦1 Million</li>
+                            <li>Seasonal and term loans tailored to crop cycles</li>
+                            <li>Financing for inputs (seeds, fertilizers, pesticides)</li>
+                            <li>Equipment and machinery financing (tractors, irrigation systems, harvesters)</li>
+                            <li>Livestock farming and poultry financing</li>
+                            <li>Agro-processing and storage facilities</li>
+                            <li>Low interest rates with flexible repayment aligned with harvest seasons</li>
+                            <li>Technical support and linkage to agricultural extension services</li>
+                        </ul>
+                        <p>
+                            We understand the unique challenges of agriculture such as weather risks and market fluctuations. That’s why we offer grace periods and insurance-linked products to protect your investment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. General Merchandise Loans -->
+            <div class="service-card group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="800">
+                <div class="p-8">
+                    <div class="service-icon w-20 h-20 bg-[#0a2472]/10 rounded-2xl flex items-center justify-center mb-6 transition-all group-hover:bg-[#0a2472]">
+                        <i class="fas fa-boxes text-4xl text-[#0a2472] group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-[#0a2472] group-hover:text-white">General Merchandise Loans</h3>
+                    <p class="text-gray-600 mb-6 group-hover:text-white/90 line-clamp-3">
+                        Working capital finance for traders, distributors, and retailers of general goods and commodities.
+                    </p>
+                    <button onclick="toggleService(this)" class="read-more-btn text-[#0a2472] font-semibold inline-flex items-center hover:text-[#fdb913] transition-colors">
+                        Read More <i class="fas fa-arrow-down ml-2 transition-transform"></i>
+                    </button>
+                    <div class="service-details hidden mt-6 text-gray-600 text-[15px] leading-relaxed">
+                        <p class="mb-4">
+                            Our General Merchandise Loans provide quick and flexible working capital for traders, wholesalers, distributors, and retailers dealing in general goods, consumer products, electronics, clothing, foodstuffs, and other commodities.
+                        </p>
+                        <ul class="list-disc pl-5 space-y-2 mb-6">
+                            <li>Loans from ₦500 Thousand to ₦1 Million</li>
+                            <li>Fast approval and disbursement within 24-48 hours</li>
+                            <li>Financing for inventory purchase and restocking</li>
+                            <li>Overdraft facilities for daily business operations</li>
+                            <li>Import financing for general merchandise</li>
+                            <li>Flexible repayment terms aligned with sales cycles</li>
+                            <li>No strict collateral requirement for established traders</li>
+                            <li>Support for both formal and informal sector traders</li>
+                        </ul>
+                        <p>
+                            Whether you run a supermarket, provision store, wholesale outlet, or import general goods, this facility helps you maintain steady stock levels, seize bulk purchase opportunities, and grow your trading business smoothly.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- JavaScript for Read More functionality -->
+<script>
+function toggleService(button) {
+    const details = button.parentElement.querySelector('.service-details');
+    const icon = button.querySelector('i');
+    
+    if (details.classList.contains('hidden')) {
+        // Expand
+        details.classList.remove('hidden');
+        icon.classList.remove('fa-arrow-down');
+        icon.classList.add('fa-arrow-up');
+        button.innerHTML = `Show Less <i class="fas fa-arrow-up ml-2 transition-transform"></i>`;
+    } else {
+        // Collapse
+        details.classList.add('hidden');
+        icon.classList.remove('fa-arrow-up');
+        icon.classList.add('fa-arrow-down');
+        button.innerHTML = `Read More <i class="fas fa-arrow-down ml-2 transition-transform"></i>`;
+    }
+}
+</script>
+    <!-- Why Choose Us Section -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Column - Content -->
+                <div data-aos="fade-right">
+                    <span class="text-[#fdb913] font-semibold text-lg">Why Choose Us</span>
+                    <h2 class="text-4xl md:text-5xl font-bold text-[#0a2472] mt-4 mb-6">
+                        The Trusted Friends<br>Advantage
+                    </h2>
+                    <p class="text-gray-600 text-lg mb-8">
+                        We combine years of experience with a personal touch to deliver 
+                        financial solutions that truly work for you.
+                    </p>
+
+                    <!-- Accordion -->
+                    <div class="space-y-4">
+                        <div class="border border-gray-200 rounded-xl overflow-hidden">
+                            <button class="accordion-btn w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition-colors flex justify-between items-center">
+                                <span class="font-bold text-lg">Experienced Team</span>
+                                <i class="fas fa-chevron-down text-[#0a2472]"></i>
+                            </button>
+                            <div class="accordion-content hidden p-6 bg-white border-t border-gray-200">
+                                Our team brings decades of combined experience in finance, ensuring you get expert advice and service.
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-xl overflow-hidden">
+                            <button class="accordion-btn w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition-colors flex justify-between items-center">
+                                <span class="font-bold text-lg">Quick Processing</span>
+                                <i class="fas fa-chevron-down text-[#0a2472]"></i>
+                            </button>
+                            <div class="accordion-content hidden p-6 bg-white border-t border-gray-200">
+                                Get approvals in as little as 24 hours with our streamlined application process.
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-xl overflow-hidden">
+                            <button class="accordion-btn w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition-colors flex justify-between items-center">
+                                <span class="font-bold text-lg">Flexible Terms</span>
+                                <i class="fas fa-chevron-down text-[#0a2472]"></i>
+                            </button>
+                            <div class="accordion-content hidden p-6 bg-white border-t border-gray-200">
+                                We work with you to create repayment plans that fit your budget and lifestyle.
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-xl overflow-hidden">
+                            <button class="accordion-btn w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition-colors flex justify-between items-center">
+                                <span class="font-bold text-lg">Transparent Fees</span>
+                                <i class="fas fa-chevron-down text-[#0a2472]"></i>
+                            </button>
+                            <div class="accordion-content hidden p-6 bg-white border-t border-gray-200">
+                                No hidden charges – we believe in complete transparency with our clients.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Stats & Image -->
+                <div class="relative" data-aos="fade-left">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-gray-50 rounded-2xl p-8 text-center">
+                            <div class="text-4xl font-bold text-[#0a2472]">98%</div>
+                            <div class="text-gray-600">Client Satisfaction</div>
+                        </div>
+                        <div class="bg-gray-50 rounded-2xl p-8 text-center">
+                            <div class="text-4xl font-bold text-[#0a2472]">500+</div>
+                            <div class="text-gray-600">Projects Funded</div>
+                        </div>
+                        <div class="bg-gray-50 rounded-2xl p-8 text-center">
+                            <div class="text-4xl font-bold text-[#0a2472]">6+</div>
+                            <div class="text-gray-600">Years Experience</div>
+                        </div>
+                        <div class="bg-gray-50 rounded-2xl p-8 text-center">
+                            <div class="text-4xl font-bold text-[#0a2472]">24/7</div>
+                            <div class="text-gray-600">Client Support</div>
+                        </div>
+                    </div>
+
+                    <!-- Decorative Image -->
+                    <div class="absolute -z-10 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#0a2472]/5 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Team Section -->
+<!-- Team Section -->
+<style>
+    .team-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .team-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 30px 40px -15px rgba(10, 36, 114, 0.3);
+    }
+    
+    .team-image {
+        position: relative;
+        width: 100%;
+        height: 320px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .team-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+        transition: transform 0.5s ease;
+    }
+    
+    /* Ensure full face visibility - adjust object-position for different images */
+    .team-image img[alt*="Daniel"] {
+        object-position: center 25%;
+    }
+    
+    .team-image img[alt*="Alpha"] {
+        object-position: center 30%;
+    }
+    
+    .team-image img[alt*="Ndang"] {
+        object-position: center 28%;
+    }
+    
+    .team-image img[alt*="Magdalene"] {
+        object-position: center 25%;
+    }
+    
+    .team-card:hover .team-image img {
+        transform: scale(1.08);
+    }
+    
+    .team-social {
+        position: absolute;
+        bottom: -50px;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        padding: 16px;
+        background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        transition: bottom 0.3s ease;
+    }
+    
+    .team-card:hover .team-social {
+        bottom: 0;
+    }
+    
+    .team-social a {
+        width: 38px;
+        height: 38px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #0a2472;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+    
+    .team-social a:hover {
+        background: #fdb913;
+        color: white;
+        transform: translateY(-3px);
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 700px) {
+        .team-image {
+            height: 250px;
+        }
+    }
+    
+    @media (max-width: 600px) {
+        .team-image {
+            height: 230px;
+        }
+    }
+</style>
+
+<section id="team" class="py-24 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+            <span class="text-[#fdb913] font-semibold text-lg">Our Leadership</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-[#0a2472] mt-4 mb-6">
+                Meet the Team Behind<br>Your Success
+            </h2>
+            <p class="text-gray-600 text-lg">
+                Dedicated professionals committed to your financial growth.
+            </p>
+        </div>
+
+        <!-- Team Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Team Member 1 - Managing Director -->
+            <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="team-image">
+                    <img src="md.png" 
+                         alt="Daniel Dachung Mwantep - Managing Director"
+                         style="object-fit: cover; object-position: center 20%;">
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="p-6 text-center">
+                    <h3 class="text-xl font-bold">Daniel Dachung Mwantep</h3>
+                    <p class="text-[#0a2472] font-medium">Managing Director</p>
+                </div>
+            </div>
+
+            <!-- Team Member 2 - Operations Director -->
+            <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="team-image">
+                    <img src="alpha.jpeg" 
+                         alt="Alpha Banny Barnabas - Operations Director"
+                         style="object-fit: cover; object-position: center 25%;">
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="p-6 text-center">
+                    <h3 class="text-xl font-bold">Alpha Banny Barnabas</h3>
+                    <p class="text-[#0a2472] font-medium">Finance Director</p>
+                </div>
+            </div>
+
+            <!-- Team Member 3 - Finance Director -->
+            <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="team-image">
+                    <img src="opm.png" 
+                         alt="Ndang Tongle Danjuma - Finance Director"
+                         style="object-fit: cover; object-position: center 22%;">
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="p-6 text-center">
+                    <h3 class="text-xl font-bold">Ndang Tongle Danjuma</h3>
+                    <p class="text-[#0a2472] font-medium">Operations Director</p>
+                </div>
+            </div>
+
+            <!-- Team Member 4 - Head of Client Services -->
+            <div class="team-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="team-image">
+                    <img src="ccs.jpeg" 
+                         alt="Magdalene Bridget Latile - Head of Client Services"
+                         style="object-fit: cover; object-position: center 20%;">
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="p-6 text-center">
+                    <h3 class="text-xl font-bold">Magdalene Bridget Latile</h3>
+                    <p class="text-[#0a2472] font-medium">Director of Client Services</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-[#fdb913] font-semibold text-lg">Testimonials</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-[#0a2472] mt-4 mb-6">
+                    What Our Clients Say
+                </h2>
+                <p class="text-gray-600 text-lg">
+                    Don't just take our word for it – hear from some of our satisfied clients.
+                </p>
+            </div>
+
+            <!-- Testimonial Slider -->
+            <div class="testimonial-slider relative" data-aos="fade-up">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p class="text-gray-700 mb-6">
+                                "Thank you Trusted TRUSTED-FRIENDS-VENTURES-LIMITED for being there for us at the point of our needs. I personally appreciate your services."
+                            </p>
+                            <div class="testimonial-author">
+                                <img src="" alt="Client">
+                                <div>
+                                    <h4 class="font-bold">Enoch Kupan</h4>
+                                    <p class="text-gray-600">Business Owner</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p class="text-gray-700 mb-6">
+                                "The team at Trusted Friends made the loan process so easy and stress-free. I highly recommend them to anyone seeking financial assistance."
+                            </p>
+                            <div class="testimonial-author">
+                                <img src="" alt="Client">
+                                <div>
+                                    <h4 class="font-bold">Victor Aizoba</h4>
+                                    <p class="text-gray-600">Entrepreneur</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p class="text-gray-700 mb-6">
+                                "Their mortgage solution helped me buy my first home. The interest rates were competitive and the service was exceptional."
+                            </p>
+                            <div class="testimonial-author">
+                                <img src="" alt="Client">
+                                <div>
+                                    <h4 class="font-bold">Emmanuel Danjuma</h4>
+                                    <p class="text-gray-600">Homeowner</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p class="text-gray-700 mb-6">
+                                "I've been banking with Trusted Friends for years and have always received personalized attention. They truly care about their clients."
+                            </p>
+                            <div class="testimonial-author">
+                                <img src="" alt="Client">
+                                <div>
+                                    <h4 class="font-bold">Hanatu Jibril</h4>
+                                    <p class="text-gray-600">Long-term Client</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider Controls -->
+                <button class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[#0a2472] hover:bg-[#0a2472] hover:text-white transition-colors" id="prevTestimonial">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[#0a2472] hover:bg-[#0a2472] hover:text-white transition-colors" id="nextTestimonial">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Left Column - Contact Info -->
+                <div data-aos="fade-right">
+                    <span class="text-[#fdb913] font-semibold text-lg">Get in Touch</span>
+                    <h2 class="text-4xl md:text-5xl font-bold text-[#0a2472] mt-4 mb-6">
+                        Let's Discuss Your<br>Financial Needs
+                    </h2>
+                    <p class="text-gray-600 text-lg mb-8">
+                        Have questions? We're here to help. Reach out to us through any of these channels.
+                    </p>
+
+                    <!-- Contact Cards -->
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4 bg-white p-6 rounded-xl shadow-lg">
+                            <div class="w-14 h-14 bg-[#0a2472] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-2xl text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">Visit Us</h3>
+                                <p class="text-gray-600">Abattoir Road, Jos, Nigeria</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 bg-white p-6 rounded-xl shadow-lg">
+                            <div class="w-14 h-14 bg-[#0a2472] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone-alt text-2xl text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">Call Us</h3>
+                                <p class="text-gray-600">+234 (0) 70 3198 7633</p>
+                                <p class="text-gray-600">+234 (0) 80 3610 0256</p>
+                                <p class="text-gray-600">+234 (0) 70 6871 5470</p>
+                                <p class="text-gray-600">+234 (0) 81 4268 1069</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 bg-white p-6 rounded-xl shadow-lg">
+                            <div class="w-14 h-14 bg-[#0a2472] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-2xl text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">Email Us</h3>
+                                <p class="text-gray-600">trustedfriendsventuresltd@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 bg-white p-6 rounded-xl shadow-lg">
+                            <div class="w-14 h-14 bg-[#0a2472] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-2xl text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">Business Hours</h3>
+                                <p class="text-gray-600">Monday - Friday: 8:00 AM - 6:00 PM</p>
+                                <p class="text-gray-600">Saturday: 9:00 AM - 2:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Contact Form -->
+                <div data-aos="fade-left">
+                    <div class="contact-form">
+                        <h3 class="text-2xl font-bold mb-6">Send us a Message</h3>
+                        <form id="contactForm">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="form-group">
+                                    <input type="text" class="form-control" placeholder="First Name" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" class="form-control" placeholder="Last Name" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" class="form-control" placeholder="Email Address" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" class="form-control" placeholder="Phone Number">
+                            </div>
+                            <div class="form-group">
+                                <select class="form-control">
+                                    <option value="">Select Service</option>
+                                    <option>Business Loan</option>
+                                    <option>Mortgage Loan</option>
+                                    <option>Education Loan</option>
+                                    <option>Auto Loan</option>
+                                    <option>Investment Advisory</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary w-full">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+<section class="h-96">
+    <iframe 
+        src="https://www.google.com/maps?q=Abattoir+Road+Jos+Plateau+Nigeria&output=embed"
+        width="100%" 
+        height="100%" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy">
+    </iframe>
+</section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0a2472] text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center">
+                            <span class="text-[#0a2472] font-bold text-2xl">TF</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Trusted Friends</h3>
+                            <p class="text-white/70 text-sm">Ventures Limited</p>
+                        </div>
+                    </div>
+                    <p class="text-white/70 mb-4">
+                        Your trusted partner for financial growth and stability since 2026.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white hover:text-[#0a2472] transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white hover:text-[#0a2472] transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white hover:text-[#0a2472] transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white hover:text-[#0a2472] transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-white/70 hover:text-[#fdb913] transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-white/70 hover:text-[#fdb913] transition-colors">About Us</a></li>
+                        <li><a href="#services" class="text-white/70 hover:text-[#fdb913] transition-colors">Services</a></li>
+                        <li><a href="#team" class="text-white/70 hover:text-[#fdb913] transition-colors">Our Team</a></li>
+                        <li><a href="#testimonials" class="text-white/70 hover:text-[#fdb913] transition-colors">Testimonials</a></li>
+                        <li><a href="#contact" class="text-white/70 hover:text-[#fdb913] transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Our Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-white/70 hover:text-[#fdb913] transition-colors">Business Loans</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-[#fdb913] transition-colors">Mortgage Loans</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-[#fdb913] transition-colors">Education Loans</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-[#fdb913] transition-colors">Auto Loans</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-[#fdb913] transition-colors">Investment Advisory</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-[#fdb913] transition-colors">Debt Consolidation</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Newsletter</h4>
+                    <p class="text-white/70 mb-4">Subscribe to get updates on our latest offers!</p>
+                    <form class="flex flex-col space-y-3">
+                        <input type="email" placeholder="Your Email" class="px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-[#fdb913]">
+                        <button type="submit" class="bg-[#fdb913] text-[#0a2472] font-bold py-3 rounded-lg hover:bg-[#fbbf24] transition-colors">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/10 pt-8 text-center">
+                <p class="text-white/70">&copy; 2026 Trusted Friends Ventures Limited. All rights reserved. RC: 9384125</p>
+                <p class="text-white/50 text-sm mt-2">Developed by Drex Dang</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-[#0a2472]', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-[#0a2472]', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Preloader
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            preloader.classList.add('hidden');
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Accordion functionality
+        const accordionBtns = document.querySelectorAll('.accordion-btn');
+
+        accordionBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+
+                content.classList.toggle('hidden');
+
+                if (content.classList.contains('hidden')) {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            });
+        });
+
+        // Testimonial slider
+        const track = document.getElementById('testimonialTrack');
+        const prevBtn = document.getElementById('prevTestimonial');
+        const nextBtn = document.getElementById('nextTestimonial');
+        let currentIndex = 0;
+        const cards = document.querySelectorAll('.testimonial-card');
+        const cardCount = cards.length;
+        
+        // Get card width based on responsive classes
+        function getCardsPerView() {
+            if (window.innerWidth >= 1024) return 3;
+            if (window.innerWidth >= 768) return 2;
+            return 1;
+        }
+
+        function updateSlider() {
+            const cardsPerView = getCardsPerView();
+            const maxIndex = cardCount - cardsPerView;
+            if (currentIndex < 0) currentIndex = 0;
+            if (currentIndex > maxIndex) currentIndex = maxIndex;
+            const translateX = -currentIndex * (100 / cardsPerView);
+            track.style.transform = `translateX(${translateX}%)`;
+        }
+
+        nextBtn.addEventListener('click', function() {
+            const cardsPerView = getCardsPerView();
+            currentIndex++;
+            updateSlider();
+        });
+
+        prevBtn.addEventListener('click', function() {
+            currentIndex--;
+            updateSlider();
+        });
+
+        window.addEventListener('resize', function() {
+            updateSlider();
+        });
+
+        // Form submission (prevent default for demo)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
