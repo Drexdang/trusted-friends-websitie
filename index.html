@@ -17,7 +17,9 @@
     <meta property="og:url" content="https://trustedfriendsventures.com">
     
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="icon" type="image/jpeg" href="tfv-logo.jpg">
+    <link rel="apple-touch-icon" href="tfv-logo.jpg">
+    <meta name="theme-color" content="#14283b">
     
     <!-- Google Fonts - Poppins & Playfair Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,6 +42,7 @@
         /* Additional custom styles beyond Tailwind */
         /* Prominent, high-contrast company identity in the top-left navigation. */
         .brand-lockup { flex-shrink: 0; gap: 0.85rem; text-decoration: none; }
+        .brand-mark-image { width: 4.15rem; height: 4.15rem; flex: 0 0 4.15rem; object-fit: contain; border-radius: 50%; background: #f4f1e7; display: block; }
         .brand-mark { width: 3.65rem; height: 3.65rem; flex: 0 0 3.65rem; }
         .brand-mark span { font-size: 1.65rem; letter-spacing: -0.04em; font-weight: 900; }
         .brand-copy { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.08; }
@@ -66,8 +69,7 @@
         }
         @media (max-width: 480px) {
             .brand-lockup { gap: .55rem; }
-            .brand-mark { width: 2.85rem; height: 2.85rem; flex-basis: 2.85rem; }
-            .brand-mark span { font-size: 1.3rem; }
+            .brand-mark-image { width: 3.25rem; height: 3.25rem; flex-basis: 3.25rem; }
             .brand-name-primary { font-size: 1.05rem; letter-spacing: -.04em; }
             .brand-name-secondary { font-size: .76rem; letter-spacing: .075em; }
         }
@@ -505,9 +507,7 @@
             <div class="flex justify-between items-center py-4">
                 <!-- Logo -->
                 <a href="index.html" class="brand-lockup flex items-center space-x-3" aria-label="Trusted Friends Ventures Limited home">
-                    <div class="brand-mark bg-gradient-to-r from-[#0a2472] to-[#00a3ff] rounded-xl flex items-center justify-center shadow-lg">
-                        <span class="text-white font-extrabold">TFV</span>
-                    </div>
+                    <img src="tfv-logo.jpg" alt="Trusted Friends Ventures Limited official logo" class="brand-mark-image">
                     <div class="brand-copy">
                         <h1 class="brand-name-primary">TRUSTED FRIENDS</h1>
                         <p class="brand-name-secondary">VENTURES LIMITED</p>
